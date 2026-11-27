@@ -1,0 +1,8 @@
+{
+  "total": 2460,
+  "by_family": {
+    "primary_centralized": 20,
+    "primary_federated": 640,
+    "robustness_byzantine": 1800
+  }
+}

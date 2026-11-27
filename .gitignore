@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+CMAPSSData/
+artifacts/*
+!artifacts/blockchain/
+artifacts/blockchain/*.csv
+artifacts/blockchain/*.json
+artifacts/blockchain/fabric/
+artifacts/blockchain/wallet/
+chaincode/aasfed_safe/aasfed_safe
+chaincode/aasfed_naive/aasfed_naive
+.DS_Store
+scripts/artifacts/

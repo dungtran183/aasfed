@@ -1,0 +1,51 @@
+{
+  "scope": "same CNN-LSTM weights and inputs; inference only",
+  "torch_version": "2.11.0+cu126",
+  "cuda_device": "NVIDIA GeForce RTX 2050",
+  "batch": 256,
+  "window": 30,
+  "features": 14,
+  "runs": [
+    {
+      "seed": 42,
+      "fp32_max_abs": 2.3826956748962402e-05,
+      "fp32_rmse": 8.464876613105062e-06,
+      "amp_max_abs": 0.018915638327598572,
+      "amp_rmse": 0.006194450475335576
+    },
+    {
+      "seed": 43,
+      "fp32_max_abs": 3.0975788831710815e-05,
+      "fp32_rmse": 8.9414313602197e-06,
+      "amp_max_abs": 0.022862233221530914,
+      "amp_rmse": 0.008217129309373218
+    },
+    {
+      "seed": 44,
+      "fp32_max_abs": 2.2141262888908386e-05,
+      "fp32_rmse": 7.331124745821962e-06,
+      "amp_max_abs": 0.018850363790988922,
+      "amp_rmse": 0.005787677869826301
+    },
+    {
+      "seed": 45,
+      "fp32_max_abs": 2.43261456489563e-05,
+      "fp32_rmse": 6.70306585326696e-06,
+      "amp_max_abs": 0.02680201083421707,
+      "amp_rmse": 0.014009585938010775
+    },
+    {
+      "seed": 46,
+      "fp32_max_abs": 3.5256147384643555e-05,
+      "fp32_rmse": 8.337642580607163e-06,
+      "amp_max_abs": 0.02009464055299759,
+      "amp_rmse": 0.006947910110426126
+    }
+  ],
+  "observed_max_abs_cpu_cuda_fp32": 3.5256147384643555e-05,
+  "observed_max_abs_cpu_cuda_amp": 0.02680201083421707,
+  "safety_factor": 10.0,
+  "candidate_fp32_tolerance": 0.00035256147384643555,
+  "candidate_amp_tolerance": 0.2680201083421707,
+  "qualification": "Engineering calibration only. Recalibrate after hardware, CUDA, PyTorch, model, or precision changes; do not add a FedProx term."
+}

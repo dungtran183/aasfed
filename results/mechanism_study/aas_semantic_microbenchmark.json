@@ -1,0 +1,35 @@
+{
+  "model": "1D-CNN-LSTM",
+  "trainable_parameters": 89097,
+  "layer_groups": [
+    "conv1",
+    "conv2",
+    "fc",
+    "lstm"
+  ],
+  "semantic_id": "urn:aasfed:submodel:fed-model-exchange:1.0",
+  "raw_parameter_bytes": 356388,
+  "compressed_payload_bytes": 34837,
+  "metadata_bytes": 3004,
+  "compact_metadata_bytes": 644,
+  "binary_transport_bytes": 37841,
+  "json_base64_transport_bytes": 49456,
+  "parse_json": {
+    "median_ms": 0.05905,
+    "p95_ms": 0.0804,
+    "mean_ms": 0.0630024
+  },
+  "parse_and_validate_all_layers": {
+    "median_ms": 0.1981,
+    "p95_ms": 0.2447,
+    "mean_ms": 0.1933322
+  },
+  "partial_layer": "conv1",
+  "partial_layer_retrieval_and_decode": {
+    "median_ms": 0.1426,
+    "p95_ms": 0.19171499999999989,
+    "mean_ms": 0.14532
+  },
+  "compatibility_test": "scripts/selftest_aas_basyx_roundtrip.py",
+  "repeats": 500
+}

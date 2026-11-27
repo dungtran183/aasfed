@@ -1,0 +1,3 @@
+mode,registry,chaincode,operation,attempted,valid,rejection_rate,transactions,median_latency_ms,p95_latency_ms,p99_latency_ms,mean_latency_ms
+fabric_real,safe,aasfed-safe,SubmitUpdate,500,500,0.0,500,891.2736900001619,1105.7910741494645,1221.947015150463,910.3490861900009
+fabric_real,safe,aasfed-safe,TriggerAggregation,50,50,0.0,50,1408.9440400002786,1585.5005307505053,1642.2880908299155,1428.559594239978

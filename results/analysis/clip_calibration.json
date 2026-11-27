@@ -1,0 +1,175 @@
+{
+  "rho": 0.3,
+  "p": 0.999,
+  "d": 89097,
+  "tail_index": {
+    "gaussian": {
+      "q25": 1.2133396224885171,
+      "q75": 1.7804643416920256,
+      "iqr": 0.5671247192035085,
+      "q999": 3.6153000069246914,
+      "r": 6.374788268799421,
+      "r_monte_carlo": 6.372051386882771
+    },
+    "laplace": {
+      "q25": 1.491654876777717,
+      "q75": 2.5902671654458267,
+      "iqr": 1.0986122886681098,
+      "q999": 8.111728083308073,
+      "r": 7.3836130971575376
+    },
+    "student_t3": {
+      "q25": 1.5235778329072776,
+      "q75": 2.6807669232601214,
+      "iqr": 1.157189090352844,
+      "q999": 19.382111248095228,
+      "r": 16.749303471384557
+    }
+  },
+  "spike_study": [
+    {
+      "spike_fraction": 0.0001,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 4,
+      "epsilon_sigma_mean": 3.710380956248257,
+      "iqr_branch_active_share": 0.0,
+      "fault_mass_sent_this_round": 0.3710380956248257
+    },
+    {
+      "spike_fraction": 0.0001,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 6,
+      "epsilon_sigma_mean": 3.7135509125817365,
+      "iqr_branch_active_share": 0.0,
+      "fault_mass_sent_this_round": 0.3713550912581737
+    },
+    {
+      "spike_fraction": 0.0001,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 8,
+      "epsilon_sigma_mean": 4.550604455715577,
+      "iqr_branch_active_share": 1.0,
+      "fault_mass_sent_this_round": 0.4550604455715576
+    },
+    {
+      "spike_fraction": 0.0001,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 12,
+      "epsilon_sigma_mean": 6.806598903187192,
+      "iqr_branch_active_share": 1.0,
+      "fault_mass_sent_this_round": 0.6806598903187192
+    },
+    {
+      "spike_fraction": 0.0001,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 16,
+      "epsilon_sigma_mean": 9.06393938144453,
+      "iqr_branch_active_share": 1.0,
+      "fault_mass_sent_this_round": 0.9063939381444532
+    },
+    {
+      "spike_fraction": 0.0001,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 20,
+      "epsilon_sigma_mean": 11.351867788934502,
+      "iqr_branch_active_share": 1.0,
+      "fault_mass_sent_this_round": 1.0
+    },
+    {
+      "spike_fraction": 0.0005,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 4,
+      "epsilon_sigma_mean": 10.0,
+      "iqr_branch_active_share": 0.0,
+      "fault_mass_sent_this_round": 1.0
+    },
+    {
+      "spike_fraction": 0.0005,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 6,
+      "epsilon_sigma_mean": 10.0,
+      "iqr_branch_active_share": 0.0,
+      "fault_mass_sent_this_round": 1.0
+    },
+    {
+      "spike_fraction": 0.0005,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 8,
+      "epsilon_sigma_mean": 10.0,
+      "iqr_branch_active_share": 0.0,
+      "fault_mass_sent_this_round": 1.0
+    },
+    {
+      "spike_fraction": 0.0005,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 12,
+      "epsilon_sigma_mean": 10.0,
+      "iqr_branch_active_share": 0.0,
+      "fault_mass_sent_this_round": 1.0
+    },
+    {
+      "spike_fraction": 0.0005,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 16,
+      "epsilon_sigma_mean": 10.0,
+      "iqr_branch_active_share": 0.0,
+      "fault_mass_sent_this_round": 1.0
+    },
+    {
+      "spike_fraction": 0.0005,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 20,
+      "epsilon_sigma_mean": 11.3716793958669,
+      "iqr_branch_active_share": 1.0,
+      "fault_mass_sent_this_round": 1.0
+    },
+    {
+      "spike_fraction": 0.002,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 4,
+      "epsilon_sigma_mean": 10.0,
+      "iqr_branch_active_share": 0.0,
+      "fault_mass_sent_this_round": 1.0
+    },
+    {
+      "spike_fraction": 0.002,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 6,
+      "epsilon_sigma_mean": 10.0,
+      "iqr_branch_active_share": 0.0,
+      "fault_mass_sent_this_round": 1.0
+    },
+    {
+      "spike_fraction": 0.002,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 8,
+      "epsilon_sigma_mean": 10.0,
+      "iqr_branch_active_share": 0.0,
+      "fault_mass_sent_this_round": 1.0
+    },
+    {
+      "spike_fraction": 0.002,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 12,
+      "epsilon_sigma_mean": 10.0,
+      "iqr_branch_active_share": 0.0,
+      "fault_mass_sent_this_round": 1.0
+    },
+    {
+      "spike_fraction": 0.002,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 16,
+      "epsilon_sigma_mean": 10.0,
+      "iqr_branch_active_share": 0.0,
+      "fault_mass_sent_this_round": 1.0
+    },
+    {
+      "spike_fraction": 0.002,
+      "spike_amplitude_sigma": 10.0,
+      "kappa": 20,
+      "epsilon_sigma_mean": 11.488790304439933,
+      "iqr_branch_active_share": 1.0,
+      "fault_mass_sent_this_round": 1.0
+    }
+  ]
+}

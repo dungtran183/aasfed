@@ -1,0 +1,9 @@
+{
+  "total": 2980,
+  "by_family": {
+    "primary_centralized": 20,
+    "primary_federated": 640,
+    "robustness_byzantine": 2160,
+    "ablation_components": 160
+  }
+}

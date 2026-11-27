@@ -1,0 +1,235 @@
+{
+  "paper_name": "AASFed manuscript artifact",
+  "note": "Canonical configuration aligned with the reviewer-corrected artifact. Sections: 4.4 tail-aware clipping, 4.5 trim-acknowledgement mask and adaptive residual decay, 5 explicit round-closure registry, 6 evaluation.",
+  "dataset": {
+    "subsets": [
+      "FD001",
+      "FD004"
+    ],
+    "window_size": 30,
+    "max_rul": 125,
+    "drop_sensors": [
+      1,
+      5,
+      6,
+      10,
+      16,
+      18,
+      19
+    ],
+    "features_after_drop": 14,
+    "num_clients": 10,
+    "alphas": [
+      10.0,
+      1.0,
+      0.5,
+      0.1
+    ],
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "partition": "trajectory_stratified_dirichlet",
+    "stratification_bins": 5,
+    "partition_unit": "trajectory_id",
+    "wasserstein_diagnostic": "median pairwise W_2 normalised by sigma_y reported per alpha"
+  },
+  "ncmapss_dataset": {
+    "subset": "DS02",
+    "window_size": 50,
+    "num_clients": 6,
+    "development_units": 6,
+    "test_units": 3,
+    "partition": "one_engine_unit_per_gateway",
+    "normalisation": "per_flight_segment_minmax",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ]
+  },
+  "cnn_lstm_backend": {
+    "script": "scripts/run_fl_cnn_lstm.py",
+    "rounds": 100,
+    "local_epochs": 5,
+    "central_epochs": 100,
+    "participation_rate": 1.0,
+    "learning_rate": 0.02,
+    "normalize_targets": false,
+    "batch_size": 256,
+    "rho": 0.3,
+    "bits": 8,
+    "beta_default": 1,
+    "beta_sweep": [
+      1,
+      2,
+      3
+    ],
+    "fedprox_mu": 0.01,
+    "checkpoint_every": 10,
+    "k_min_rule": "K_prime >= 2*beta + 1",
+    "tail_aware_clip": {
+      "kappa": 6.0,
+      "fallback_quantile": 0.999,
+      "rule": "epsilon = max(q_999, kappa * IQR)"
+    },
+    "adaptive_ema": {
+      "lambda_min": 0.95,
+      "lambda_max": 0.99,
+      "formula": "lambda_k_r = lambda_min + (1 - rho_trim_k_r) * (lambda_max - lambda_min)",
+      "flush_rounds": 10,
+      "trim_rate_source": "per-gateway trim rate returned with the aggregation response"
+    },
+    "trim_ack_mask": {
+      "encoding": "run_length",
+      "volumetric_bound": "sum_k ||m_k||_1 <= 2 * beta * d per round (per-coordinate trim count is exactly 2*beta)",
+      "chernoff_window": 20,
+      "false_rejection_target": 0.001,
+      "implemented_in": "scripts/robust_aggregation.py (trimmed_mean_with_mask, ack_mask, restore_trimmed_mass)",
+      "support": "mask restricted to the gateway's transmitted Top-K support"
+    },
+    "tau_verify": {
+      "formula": "Delta_max / 2^(b+1) + sqrt(1 + 1/(K*mu)) * sigma_h / sqrt(K - 2*beta) + sigma_fp * sqrt(2*log(d/delta))",
+      "delta": 0.001
+    },
+    "quarantine": {
+      "statistic": "fraction of a record's transmitted coordinates discarded by trimmed mean",
+      "default_threshold": "auto",
+      "original_fixed_threshold": 0.5,
+      "auto_rule": "theta_q = (1 + median round trim rate) / 2",
+      "effect": "audit verdict only; does not alter the aggregate",
+      "offline_sweep": "scripts/analyze_quarantine_sweep.py over --trim-log-dir output"
+    }
+  },
+  "tft_backend": {
+    "script": "scripts/run_fl_cnn_lstm.py",
+    "backbone": "tft",
+    "dataset": "FD004",
+    "alpha": 1.0,
+    "rounds": 100,
+    "local_epochs": 5,
+    "learning_rate": 0.02,
+    "nominal_batch_size": 256,
+    "micro_batch_size": 64,
+    "grad_accum_steps": 4,
+    "rho": 0.3,
+    "bits": 8,
+    "beta": 1,
+    "fedprox_mu": 0.01,
+    "normalisation": "layer_norm",
+    "note": "Layer normalisation is invariant to micro-batch size, so gradient accumulation preserves the nominal batch size of 256 without inflating running-statistic variance."
+  },
+  "model": {
+    "architecture": "1D-CNN-LSTM",
+    "conv_channels": [
+      32,
+      64
+    ],
+    "conv_kernel_size": 3,
+    "lstm_hidden_units": 104,
+    "fc_hidden_units": 100,
+    "approx_parameters": 89097,
+    "max_prediction": 125.0
+  },
+  "tft_model": {
+    "architecture": "TemporalFusionTransformer",
+    "attention_heads": 4,
+    "encoder_layers": 2,
+    "hidden_dim": 128,
+    "positional_window": 30,
+    "approx_parameters": 2100000,
+    "max_prediction": 125.0,
+    "normalisation": "layer_norm"
+  },
+  "transport_profiles": {
+    "binary_aas_type2": {
+      "content_type": "application/octet-stream",
+      "metadata_kb": 3.4,
+      "compression_ratio_target": 10.6
+    },
+    "json_base64": {
+      "content_type": "application/json",
+      "inflation_factor": 1.3333,
+      "metadata_kb": 3.4,
+      "compression_ratio_target": 8.14
+    }
+  },
+  "byzantine": {
+    "attacks": [
+      "sign_flip",
+      "alie",
+      "label_flip",
+      "scaled",
+      "ipm",
+      "fang_trmean"
+    ],
+    "adversarial_fractions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "defences": [
+      "fedavg",
+      "median",
+      "multi_krum",
+      "bulyan",
+      "geofed",
+      "fltrust",
+      "trimmed_mean_beta1",
+      "trimmed_mean_beta2",
+      "trimmed_mean_beta3"
+    ],
+    "alie_z": 0.5,
+    "scaled_factor": 10,
+    "out_of_bound_marker": "OOB",
+    "out_of_bound_rule": "report f > beta entries with the unbounded-bias regime predicted by Yin et al. (2018)",
+    "fang_trmean": {
+      "reference": "Fang et al., USENIX Security 2020",
+      "knowledge": "full",
+      "b": 2.0
+    }
+  },
+  "blockchain": {
+    "fabric_version": "2.5",
+    "channel": "aasfed-channel",
+    "orderers": 5,
+    "endorsing_peers": 3,
+    "block_size": 10,
+    "batch_timeout_s": 2,
+    "mvcc_safe_key": "CreateCompositeKey(\"upd\", [round, gateway_id])",
+    "naive_key": "round_<round>",
+    "trigger_signature": "CloseRound(round), then TriggerAggregation(round, beta)",
+    "k_min_rule": "K_prime >= 2*beta + 1",
+    "snapshot": "immutable RoundClosure gateway manifest followed by exact composite-key reads",
+    "wan_jitter_profile": "pareto, shape=1.5"
+  },
+  "ablations": {
+    "methods": [
+      "AASFed-NoEF",
+      "AASFed-NoByz",
+      "AASFed-NoMask",
+      "AASFed-NoEMA"
+    ],
+    "aas_encoder_toggle": "--no-aas-encoder (byte accounting only; the aggregated update is identical)",
+    "clipping_modes": ["adaptive", "static"],
+    "static_clip_threshold": 0.01,
+    "static_clip_threshold_source": "median adaptive epsilon from independent FD001 alpha=0.1 seed-41 round-1 pilot",
+    "quantization_scopes": ["per-layer", "global"]
+  }
+}

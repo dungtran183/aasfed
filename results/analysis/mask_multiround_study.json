@@ -1,0 +1,284 @@
+{
+  "K": 10,
+  "d": 5000,
+  "rho": 0.3,
+  "rounds": 100,
+  "flush": 10,
+  "trials": 20,
+  "regimes": {
+    "shared": [
+      1.0,
+      0.25
+    ],
+    "heterogeneous": [
+      0.5,
+      1.0
+    ]
+  },
+  "rows": [
+    {
+      "regime": "shared",
+      "beta": 1,
+      "variant": "ef",
+      "progress_mean": 0.8913725954285667,
+      "progress_sd": 0.0016728495367906444,
+      "progress_last_quarter": 0.8947232864499514,
+      "progress_last_quarter_sd": 0.0016698284586978477,
+      "residual_ratio_mean": 0.6659623870160607,
+      "residual_ratio_final": 0.6694449811248291
+    },
+    {
+      "regime": "shared",
+      "beta": 1,
+      "variant": "ef+mask",
+      "progress_mean": 1.077827206181738,
+      "progress_sd": 0.0014637456789629816,
+      "progress_last_quarter": 1.0876808861064042,
+      "progress_last_quarter_sd": 0.0021926634293228764,
+      "residual_ratio_mean": 5.079972955253604,
+      "residual_ratio_final": 9.259549807848838
+    },
+    {
+      "regime": "shared",
+      "beta": 1,
+      "variant": "ef+mask+ema",
+      "progress_mean": 0.9735725432627242,
+      "progress_sd": 0.0014936205724330877,
+      "progress_last_quarter": 0.9875300203161717,
+      "progress_last_quarter_sd": 0.0016022717287300459,
+      "residual_ratio_mean": 1.1099506451501093,
+      "residual_ratio_final": 0.0
+    },
+    {
+      "regime": "shared",
+      "beta": 1,
+      "variant": "ef+ema",
+      "progress_mean": 0.8581415150293669,
+      "progress_sd": 0.0018783740886064825,
+      "progress_last_quarter": 0.8640778483320467,
+      "progress_last_quarter_sd": 0.0017782966622427513,
+      "residual_ratio_mean": 0.5473759371570065,
+      "residual_ratio_final": 0.0
+    },
+    {
+      "regime": "shared",
+      "beta": 2,
+      "variant": "ef",
+      "progress_mean": 0.8057799945337504,
+      "progress_sd": 0.002627152188960928,
+      "progress_last_quarter": 0.8086516057300578,
+      "progress_last_quarter_sd": 0.0025950699376345453,
+      "residual_ratio_mean": 0.6659623870160607,
+      "residual_ratio_final": 0.6694449811248291
+    },
+    {
+      "regime": "shared",
+      "beta": 2,
+      "variant": "ef+mask",
+      "progress_mean": 1.155056535462856,
+      "progress_sd": 0.002458808832217504,
+      "progress_last_quarter": 1.175826492591133,
+      "progress_last_quarter_sd": 0.002745788805170114,
+      "residual_ratio_mean": 6.865041038651543,
+      "residual_ratio_final": 12.331734621940889
+    },
+    {
+      "regime": "shared",
+      "beta": 2,
+      "variant": "ef+mask+ema",
+      "progress_mean": 0.9795166199911503,
+      "progress_sd": 0.001935968089329559,
+      "progress_last_quarter": 0.9984768295017593,
+      "progress_last_quarter_sd": 0.0018033576659362135,
+      "residual_ratio_mean": 1.3798793240161922,
+      "residual_ratio_final": 0.0
+    },
+    {
+      "regime": "shared",
+      "beta": 2,
+      "variant": "ef+ema",
+      "progress_mean": 0.7783023632742501,
+      "progress_sd": 0.0027914546440238855,
+      "progress_last_quarter": 0.783101334987319,
+      "progress_last_quarter_sd": 0.0026511589373333115,
+      "residual_ratio_mean": 0.5396671461982779,
+      "residual_ratio_final": 0.0
+    },
+    {
+      "regime": "shared",
+      "beta": 3,
+      "variant": "ef",
+      "progress_mean": 0.7422855694044341,
+      "progress_sd": 0.0036236687055092227,
+      "progress_last_quarter": 0.7445872821846538,
+      "progress_last_quarter_sd": 0.0037764537838173616,
+      "residual_ratio_mean": 0.6659623870160607,
+      "residual_ratio_final": 0.6694449811248291
+    },
+    {
+      "regime": "shared",
+      "beta": 3,
+      "variant": "ef+mask",
+      "progress_mean": 1.2671939031394899,
+      "progress_sd": 0.0023755742580757774,
+      "progress_last_quarter": 1.3127991694501318,
+      "progress_last_quarter_sd": 0.005269507435283207,
+      "residual_ratio_mean": 8.121037230601113,
+      "residual_ratio_final": 13.957103826853219
+    },
+    {
+      "regime": "shared",
+      "beta": 3,
+      "variant": "ef+mask+ema",
+      "progress_mean": 0.987955187661759,
+      "progress_sd": 0.0028385579565468957,
+      "progress_last_quarter": 1.0102712395536855,
+      "progress_last_quarter_sd": 0.0032478503323504914,
+      "residual_ratio_mean": 1.5548961040436935,
+      "residual_ratio_final": 0.0
+    },
+    {
+      "regime": "shared",
+      "beta": 3,
+      "variant": "ef+ema",
+      "progress_mean": 0.7206097887589168,
+      "progress_sd": 0.00370934224972805,
+      "progress_last_quarter": 0.7245323256176743,
+      "progress_last_quarter_sd": 0.0037107173245707454,
+      "residual_ratio_mean": 0.5341365154230255,
+      "residual_ratio_final": 0.0
+    },
+    {
+      "regime": "heterogeneous",
+      "beta": 1,
+      "variant": "ef",
+      "progress_mean": 0.8476117545942798,
+      "progress_sd": 0.007255223330974804,
+      "progress_last_quarter": 0.8514370504693218,
+      "progress_last_quarter_sd": 0.007753441152712581,
+      "residual_ratio_mean": 0.6870459316463645,
+      "residual_ratio_final": 0.6914111643523503
+    },
+    {
+      "regime": "heterogeneous",
+      "beta": 1,
+      "variant": "ef+mask",
+      "progress_mean": 1.0046889919550415,
+      "progress_sd": 0.00807362831460337,
+      "progress_last_quarter": 1.0197937942007733,
+      "progress_last_quarter_sd": 0.008733497669374903,
+      "residual_ratio_mean": 23.080631279565264,
+      "residual_ratio_final": 45.50854388837449
+    },
+    {
+      "regime": "heterogeneous",
+      "beta": 1,
+      "variant": "ef+mask+ema",
+      "progress_mean": 0.8680375114259888,
+      "progress_sd": 0.007168541832153346,
+      "progress_last_quarter": 0.8810608868408949,
+      "progress_last_quarter_sd": 0.007966924288251014,
+      "residual_ratio_mean": 2.1224254112807452,
+      "residual_ratio_final": 0.0
+    },
+    {
+      "regime": "heterogeneous",
+      "beta": 1,
+      "variant": "ef+ema",
+      "progress_mean": 0.8089810716119358,
+      "progress_sd": 0.006851864643019414,
+      "progress_last_quarter": 0.8154397257290535,
+      "progress_last_quarter_sd": 0.007384141156835022,
+      "residual_ratio_mean": 0.5562852872384267,
+      "residual_ratio_final": 0.0
+    },
+    {
+      "regime": "heterogeneous",
+      "beta": 2,
+      "variant": "ef",
+      "progress_mean": 0.6235779230828667,
+      "progress_sd": 0.006499673683927412,
+      "progress_last_quarter": 0.6265811599646748,
+      "progress_last_quarter_sd": 0.0070583611849159515,
+      "residual_ratio_mean": 0.6870459316463645,
+      "residual_ratio_final": 0.6914111643523503
+    },
+    {
+      "regime": "heterogeneous",
+      "beta": 2,
+      "variant": "ef+mask",
+      "progress_mean": 0.5961248612673983,
+      "progress_sd": 0.007202357422803543,
+      "progress_last_quarter": 0.5701705822130146,
+      "progress_last_quarter_sd": 0.014060613840674833,
+      "residual_ratio_mean": 30.88395483530225,
+      "residual_ratio_final": 61.19891005669341
+    },
+    {
+      "regime": "heterogeneous",
+      "beta": 2,
+      "variant": "ef+mask+ema",
+      "progress_mean": 0.6181051458985297,
+      "progress_sd": 0.005839987725366323,
+      "progress_last_quarter": 0.6219260676735198,
+      "progress_last_quarter_sd": 0.0070782617979198,
+      "residual_ratio_mean": 2.5479053348081644,
+      "residual_ratio_final": 0.0
+    },
+    {
+      "regime": "heterogeneous",
+      "beta": 2,
+      "variant": "ef+ema",
+      "progress_mean": 0.5951041600970611,
+      "progress_sd": 0.006222937441329402,
+      "progress_last_quarter": 0.5995954251381709,
+      "progress_last_quarter_sd": 0.006592777659535753,
+      "residual_ratio_mean": 0.5467064663473004,
+      "residual_ratio_final": 0.0
+    },
+    {
+      "regime": "heterogeneous",
+      "beta": 3,
+      "variant": "ef",
+      "progress_mean": 0.42359166067237985,
+      "progress_sd": 0.0066317334090135165,
+      "progress_last_quarter": 0.4255246936080809,
+      "progress_last_quarter_sd": 0.007114359625874497,
+      "residual_ratio_mean": 0.6870459316463645,
+      "residual_ratio_final": 0.6914111643523503
+    },
+    {
+      "regime": "heterogeneous",
+      "beta": 3,
+      "variant": "ef+mask",
+      "progress_mean": 0.35660605443517224,
+      "progress_sd": 0.0073200542835722355,
+      "progress_last_quarter": 0.3263382860288606,
+      "progress_last_quarter_sd": 0.0131640480097812,
+      "residual_ratio_mean": 34.41556337871816,
+      "residual_ratio_final": 68.19649140433255
+    },
+    {
+      "regime": "heterogeneous",
+      "beta": 3,
+      "variant": "ef+mask+ema",
+      "progress_mean": 0.4278902100587759,
+      "progress_sd": 0.005887574196572578,
+      "progress_last_quarter": 0.4288674248405212,
+      "progress_last_quarter_sd": 0.006791137528818643,
+      "residual_ratio_mean": 2.7477295203540306,
+      "residual_ratio_final": 0.0
+    },
+    {
+      "regime": "heterogeneous",
+      "beta": 3,
+      "variant": "ef+ema",
+      "progress_mean": 0.4068559252912622,
+      "progress_sd": 0.006449892684003957,
+      "progress_last_quarter": 0.4096329150689771,
+      "progress_last_quarter_sd": 0.006532375375938697,
+      "residual_ratio_mean": 0.5420922001784353,
+      "residual_ratio_final": 0.0
+    }
+  ]
+}

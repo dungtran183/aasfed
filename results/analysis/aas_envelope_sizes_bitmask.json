@@ -1,0 +1,31 @@
+{
+  "parameters": 89097,
+  "dense_bytes": 356388,
+  "layer_groups": 4,
+  "retained_coordinates": 26730,
+  "payload_bytes_indicative": 34293,
+  "metadata_document_bytes": 3307,
+  "compact_metadata_frame_bytes": 951,
+  "full_json_document_bytes": 49035,
+  "binary_profile_bytes": 37600,
+  "json_profile_bytes": 49035,
+  "trim_mask_bitmap_upper_bound_bytes": 3342,
+  "metadata_scaling": [
+    {
+      "layers": 1,
+      "metadata_document_bytes": 1703
+    },
+    {
+      "layers": 2,
+      "metadata_document_bytes": 2239
+    },
+    {
+      "layers": 3,
+      "metadata_document_bytes": 2776
+    },
+    {
+      "layers": 4,
+      "metadata_document_bytes": 3307
+    }
+  ]
+}
